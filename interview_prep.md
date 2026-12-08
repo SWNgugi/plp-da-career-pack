@@ -27,8 +27,8 @@ Start by checking data completeness, extract dates, and tracking/ETL changes (su
 - **Action:** I ran SQL and pandas validation checks showing `3,737` transactions (`31.1%`, worth `KES 5.02M`) preceded signup—rising from `2.7%` in January to `61.5%` in April. I kept all transactions in TPV with a `pre_signup` flag so payment volume wasn't understated, grounded RFM and cohort retention strictly on transaction dates, avoided unreliable signup-to-first-transaction metrics, and documented the discrepancy for the data owner.
 - **Result:** Delivered transparent KPIs and a clean A/B test evaluation while pinpointing a systematic logging issue across `58.3%` of users for engineering to fix.
 
-### Story 2: Cutting Manual Reporting Time by 40% at Bobmil Industries
-- **Situation:** Reporting across sales and operations at Bobmil Industries relied on manual consolidation of `1,000+` daily and weekly records in Excel, slowing leadership reviews and creating variance risk.
-- **Task:** Automate recurring KPI reporting and improve accuracy and turnaround speed for management and department heads.
-- **Action:** I consolidated data using SQL and Excel Power Query, reconciled operational and cost figures, and built automated Power BI dashboards covering `10+` sales and operations KPIs alongside feasibility and cost-benefit analyses.
-- **Result:** Reduced manual reporting time by `40%`, cut reporting delays by `35%`, improved data accuracy by `25%`, and raised project tracking efficiency by `20%`.
+### Story 2: Cleaning Unreliable Agent Data & Pinpointing a Revenue Dip in Duka
+- **Situation:** Across the Duka analytics projects, I worked with messy mobile-money agent transaction records alongside H1 2026 retail sales data (`1,000` orders, `KES 71.8M` revenue) that showed revenue sliding from April (`KES 13.5M`) to June (`KES 10.9M`).
+- **Task:** Clean the raw agent extract without losing valid records or distorting totals, and give decision-makers a clear explanation of what drove the H1 revenue drop.
+- **Action:** For the agent dataset, I built a reproducible pandas cleaning workflow that removed `12` duplicate rows (`612` to `600` records), imputed `20` missing amounts, retained `7` unknown-agent (`AG099`) rows under `"Unknown"`, and flagged `40` outliers. For the H1 sales review, I cross-checked order totals and broke revenue down by product category and month.
+- **Result:** Produced a clean, auditable agent dataset and showed that laptops accounted for `94%` of the April-to-June revenue decline (dropping from `KES 8.1M` to `KES 5.7M` while other lines held steady), focusing second-half recommendations on laptop stock and promotion.
